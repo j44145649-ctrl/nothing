@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif; /* Clean modern font for body */
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe6f0, #f5f5dc); /* Blush pink to beige */
+            color: #8b0000; /* Soft red */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Notebook Container */
+        .notebook {
+            background-image: url('https://via.placeholder.com/800x600/f5f5dc/ffffff?text=Paper+Texture'); /* Placeholder for paper texture */
+            background-size: cover;
+            width: 90vw;
+            max-width: 800px;
+            height: 90vh;
+            max-height: 600px;
+            position: relative;
+            perspective: 1000px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Page Styles */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            background-color: #faf0e6; /* Cream white */
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .page.flipping-out {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .page.flipping-in {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .page-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+        }
+
+        .page h1, .page h2 {
+            font-family: 'Dancing Script', cursive; /* Romantic handwritten font for headings */
+            font-size: 2.5em;
+            color: #8b0000;
+            margin-bottom: 20px;
+        }
+
+        .page p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 20px 0;
+        }
+
+        .photo-frame {
+            width: 250px;
+            height: 200px;
+            border: 5px solid #ffe6f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transform: rotate(-5deg); /* Slightly tilted */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background-image: url('https://via.placeholder.com/20x20/ff69b4/ffffff?text=📎'); /* Tape effect */
+        }
+
+        /* Decorative Elements */
+        .decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 1.5em;
+            opacity: 0.6;
+        }
+
+        .decoration.rose { content: '🌹'; }
+        .decoration.babys-breath { content: '🌿'; }
+        .decoration.heart { content: '💖'; }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: absolute;
+            bottom: 20px;
+            font-size: 2em;
+            color: #8b0000;
+            background-color: rgba(255, 230, 240, 0.8);
+            border: 2px solid #ffe6f0;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .nav-arrow:hover {
+            background-color: #ffe6f0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            transform: scale(1.1);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1.1); }
+        }
+
+        .nav-arrow.left {
+            left: 20px;
+        }
+
+        .nav-arrow.right {
+            right: 20px;
+        }
+
+        .nav-arrow .text {
+            font-size: 0.5em;
+            position: absolute;
+            bottom: -25px;
+            white-space: nowrap;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Cover Page Specific */
+        #cover {
+            background-color: #ffe6f0;
+            border: 5px solid #d4af37;
+        }
+
+        #cover h1 {
+            font-size: 3em;
+        }
+
+        /* Final Page Specific */
+        #final-page {
+            background-color: #faf0e6;
+        }
+
+        .closing-animation {
+            animation: float 3s ease-in-out infinite;
+            font-size: 2em;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Floating Petals Animation */
+        .floating-petal {
+            position: absolute;
+            font-size: 1.5em;
+            animation: float 5s ease-in-out infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Petals Background -->
+    <div class="floating-petal" style="top: 10%; left: 10%; animation-delay: 0s;">🌸</div>
+    <div class="floating-petal" style="top: 20%; left: 80%; animation-delay: 1s;">💖</div>
+    <div class="floating-petal" style="top: 70%; left: 20%; animation-delay: 2s;">🌹</div>
+    <div class="floating-petal" style="top: 50%; left: 70%; animation-delay: 3s;">🌸</div>
+
+    <div class="notebook">
+        <!-- Page 1 – Cover Page -->
+        <div id="cover" class="page active">
+            <div class="decorations">
+                <div class="decoration rose" style="top: 10%; left: 10%;">🌹</div>
+                <div class="decoration babys-breath" style="top: 20%; right: 10%;">🌿</div>
+                <div class="decoration heart" style="bottom: 10%; left: 50%;">💖</div>
+            </div>
+            <div class="page-content">
+                <h1>Our Love Story 💕</h1>
+                <p>Har pal tumhari yaadon se bhara hai,<br>Yeh dil sirf tumhara hai. 🌸</p>
+            </div>
+            <div class="nav-arrow right" onclick="nextPage()">
+                <span>❯</span>
+                <div class="text">Open</div>
+            </div>
+        </div>
+
+        <!-- Page 2 – Memory Page -->
+        <div id="page2" class="page">
+            <div class="decorations">
+                <div class="decoration rose" style="top: 5%; left: 5%;">🌹</div>
+                <div class="decoration heart" style="bottom: 5%; right: 5%;">💖</div>
+            </div>
+            <div class="page-content">
+                <div class="photo-frame">
+                    <img src="c:\Users\naitik\Downloads\WhatsApp Image 2026-02-09 at 11.08.49 PM.jpeg" alt="Memory 1">
+                </div>
+                <p>Tum meri aadat nahi,<br>Tum meri zarurat ho.<br>Har dua ka sabse khoobsurat jawaab ho tum. ❤️</p>
+            </div>
+            <div class="nav-arrow left" onclick="prevPage()">
+                <span>❮</span>
+                <div class="text">Previous</div>
+            </div>
+            <div class="nav-arrow right" onclick="nextPage()">
+                <span>❯</span>
+                <div class="text">Next Page</div>
+            </div>
+        </div>
+
+        <!-- Page 3 – Memory Page -->
+        <div id="page3" class="page">
+            <div class="decorations">
+                <div class="decoration babys-breath" style="top: 10%; right: 10%;">🌿</div>
+                <div class="decoration rose" style="bottom: 10%; left: 10%;">🌹</div>
+            </div>
+            <div class="page-content">
+                <div class="photo-frame">
+                    <img src="c:\Users\naitik\Downloads\WhatsApp Image 2026-02-09 at 11.12.43 PM.jpeg" alt="Memory 2">
+                </div>
+                <p>Tum saath ho toh lagta hai,<br>Zindagi bhi muskura rahi hai.<br>Tumhare bina sab adhura hai. 🌷</p>
+            </div>
+            <div class="nav-arrow left" onclick="prevPage()">
+                <span>❮</span>
+                <div class="text">Previous</div>
+            </div>
+            <div class="nav-arrow right" onclick="nextPage()">
+                <span>❯</span>
+                <div class="text">Next Page</div>
+            </div>
+        </div>
+
+        <!-- Page 4 – Memory Page -->
+        <div id="page4" class="page">
+            <div class="decorations">
+                <div class="decoration heart" style="top: 15%; left: 50%;">💖</div>
+                <div class="decoration rose" style="bottom: 15%; right: 20%;">🌹</div>
+            </div>
+            <div class="page-content">
+                <div class="photo-frame">
+                    <img src="c:\Users\naitik\Downloads\WhatsApp Image 2026-02-09 at 11.08.48 PM.jpeg" alt="Memory 3">
+                </div>
+                <p>Tumhari ek muskaan,<br>Mere hazaar dard mita deti hai.<br>Isi liye toh main tumse itna pyaar karta hoon. 💫</p>
+            </div>
+            <div class="nav-arrow left" onclick="prevPage()">
+                <span>❮</span>
+                <div class="text">Previous</div>
+            </div>
+            <div class="nav-arrow right" onclick="nextPage()">
+                <span>❯</span>
+                <div class="text">Next Page</div>
+            </div>
+        </div>
+
+        <!-- Page 5 – Final Page -->
+        <div id="final-page" class="page">
+            <div class="decorations">
+                <div class="decoration rose" style="top: 10%; left: 10%;">🌹</div>
+                <div class="decoration heart" style="bottom: 10%; right: 10%;">💖</div>
+            </div>
+            <div class="page-content">
+                <h2>Forever Yours</h2>
+                <p>Har janam,<br>Har kahani,<br>Har Valentine…<br>Sirf tum aur main.some special from this side accept it
+                    
+                    
+                    
+                    only for mine one and only malkin ji ke liye❤️♾️</p>
+                <div class="closing-animation">🌸</div>
+            </div>
+            <div class="nav-arrow left" onclick="prevPage()">
+                <span>❮</span>
+                <div class="text">Previous</div>
+            </div>
+            <div class="nav-arrow right" onclick="restart()">
+                <span>↺</span>
+                <div class="text">Start Again</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPageIndex = 0;
+        const pages = document.querySelectorAll('.page');
+
+        function showPage(index) {
+            pages.forEach((page, i) => {
+                if (i === index) {
+                    page.classList.add('active');
+                    page.classList.remove('flipping-out', 'flipping-in');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+        }
+
+        function nextPage() {
+            if (currentPageIndex < pages.length - 1) {
+                pages[currentPageIndex].classList.add('flipping-out');
+                setTimeout(() => {
+                    currentPageIndex++;
+                    showPage(currentPageIndex);
+                }, 400); // Half of transition time
+            }
+        }
+
+        function prevPage() {
+            if (currentPageIndex > 0) {
+                pages[currentPageIndex].classList.add('flipping-in');
+                setTimeout(() => {
+                    currentPageIndex--;
+                    showPage(currentPageIndex);
+                }, 400);
+            }
+        }
+
+        function restart() {
+            currentPageIndex = 0;
+            showPage(currentPageIndex);
+        }
+
+        // Initialize
+        showPage(currentPageIndex);
+    </script>
+</body>
+</html>
